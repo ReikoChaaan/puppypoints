@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puppy Points 🐾</title>
+<style>
+:root{--pink:#e9a9bd;--pink-dark:#bd718e;--cream:#fffaf4;--ink:#57434b;--muted:#927d84;--line:#f0dce3;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#fff8f4,#fcecf2);font-family:Georgia,"Times New Roman",serif;color:var(--ink);min-height:100vh}
+header{text-align:center;padding:42px 18px 26px}
+.paw{font-size:30px}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);margin:8px 0 4px;color:#bd718e;letter-spacing:1px}
+.tagline{font-family:Arial,sans-serif;color:var(--muted);font-size:.92rem;letter-spacing:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 50px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 24px}
+.tab{border:1px solid var(--line);background:#fffaf8;color:var(--pink-dark);padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-size:15px;transition:.2s}
+.tab.active,.tab:hover{background:var(--pink-dark);color:white;border-color:var(--pink-dark)}
+.panel{display:none;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 35px #a96b8112}
+.panel.active{display:block}
+h2{font-size:1.8rem;margin:0 0 8px;color:#ad6682}
+.intro{font-family:Arial,sans-serif;color:var(--muted);margin:0 0 22px;line-height:1.5}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.item{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#fffaf8;border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.item-name{font-weight:600;font-size:1.04rem;flex:1 1 120px;min-width:0;overflow-wrap:anywhere}
+.points{white-space:normal;overflow-wrap:anywhere;max-width:100%;flex:0 1 auto;text-align:center;color:#b66583;font-family:Arial,sans-serif;font-weight:700;font-size:.95rem;background:#fbeaf0;padding:8px 11px;border-radius:999px}
+.note{margin-top:18px;padding:15px 17px;border-radius:15px;background:#fff3f6;color:#80616d;font-family:Arial,sans-serif;font-size:.92rem;line-height:1.55}
+.book-form{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+input{flex:1;min-width:180px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff}
+.add{border:0;border-radius:12px;padding:13px 18px;background:var(--pink-dark);color:#fff;font-weight:700;cursor:pointer}
+.book-list{display:grid;gap:9px}
+.book{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fffaf8;font-family:Arial,sans-serif}
+.book button{border:0;background:#f8e5ec;color:#a45d78;border-radius:9px;padding:7px 10px;cursor:pointer}
+.empty{padding:22px;border:1px dashed #e6bdcc;border-radius:15px;text-align:center;color:var(--muted);font-family:Arial,sans-serif;line-height:1.5}
+footer{text-align:center;padding:24px 12px;color:#ad8796;font-family:Arial,sans-serif;font-size:.82rem}
+@media(max-width:520px){.tab{flex:1;padding:11px 12px}.item{padding:13px}.item-name{font-size:.98rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="paw">🐾</div>
+  <h1>Puppy Points</h1>
+  <div class="tagline">GOOD BOYS GET REWARDS</div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Nawigacja">
+    <button class="tab active" data-tab="uczynki">🐾 Uczynki</button>
+    <button class="tab" data-tab="nagrody">🎁 Nagrody</button>
+    <button class="tab" data-tab="ksiazki">📚 Lista książek</button>
+  </nav>
+
+  <section class="panel active" id="uczynki">
+    <h2>🐾 Uczynki</h2>
+    <p class="intro">Za te rzeczy można zdobywać punkty do wykorzystania w sklepiku nagród.</p>
+    <div class="items">
+      <div class="item"><span class="item-name">Kupienie książki</span><span class="points">1000 pkt</span></div>
+      <div class="item"><span class="item-name">Czuły gest</span><span class="points">300 pkt</span></div>
+      <div class="item"><span class="item-name">Kwiatek</span><span class="points">500 pkt</span></div>
+      <div class="item"><span class="item-name">Bukiet</span><span class="points">1500 pkt</span></div>
+      <div class="item"><span class="item-name">Miła niespodzianka</span><span class="points">2000 pkt</span></div>
+      <div class="item"><span class="item-name">Masaż</span><span class="points">2500 pkt</span></div>
+      <div class="item"><span class="item-name">Cały dzień rozpieszczania</span><span class="points">5000 pkt</span></div>
+      <div class="item"><span class="item-name">Spełnienie małej zachcianki</span><span class="points">2000 pkt</span></div>
+      <div class="item"><span class="item-name">Inny, niewymieniony uczynek</span><span class="points">Wycena indywidualna</span></div>
+    </div>
+    <div class="note">✨ Uczynki spoza listy są wyceniane indywidualnie.</div>
+  </section>
+
+  <section class="panel" id="nagrody">
+    <h2>🎁 Nagrody</h2>
+    <p class="intro">Zebrane punkty można wymieniać na wybrane nagrody.</p>
+    <div class="items">
+      <div class="item"><span class="item-name">Kebab</span><span class="points">1000 pkt</span></div>
+      <div class="item"><span class="item-name">Blowjob</span><span class="points">2000 pkt</span></div>
+      <div class="item"><span class="item-name">Sprzątanie auta</span><span class="points">3000 pkt</span></div>
+      <div class="item"><span class="item-name">Footjob</span><span class="points">5000 pkt</span></div>
+      <div class="item"><span class="item-name">Inna nagroda</span><span class="points">Wycena indywidualna</span></div>
+    </div>
+    
+  </section>
+
+  <section class="panel" id="ksiazki">
+    <h2>📚 Lista książek</h2>
+    <p class="intro">Dodawaj tytuły do swojej listy. Lista zapisuje się lokalnie w tej przeglądarce na tym urządzeniu.</p>
+    <form class="book-form" id="bookForm">
+      <input id="bookTitle" type="text" placeholder="Wpisz tytuł książki…" maxlength="120" required>
+      <button class="add" type="submit">Dodaj książkę</button>
+    </form>
+    <div class="book-list" id="bookList"></div>
+  </section>
+</main>
+<footer>Made with love & paw prints 🐾</footer>
+<script>
+const tabs=document.querySelectorAll('.tab');
+tabs.forEach(button=>button.addEventListener('click',()=>{
+  tabs.forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  button.classList.add('active');
+  document.getElementById(button.dataset.tab).classList.add('active');
+}));
+const KEY='puppyPointsBooks';
+let books=[];
+try{books=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(books))books=[]}catch(e){books=[]}
+const list=document.getElementById('bookList');
+function renderBooks(){
+  list.innerHTML='';
+  if(!books.length){list.innerHTML='<div class="empty">Twoja lista jest jeszcze pusta.<br>Dodaj pierwszą książkę powyżej! 🐶</div>';return}
+  books.forEach((title,index)=>{
+    const row=document.createElement('div');row.className='book';
+    const name=document.createElement('span');name.textContent=title;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='Usuń';
+    remove.addEventListener('click',()=>{books.splice(index,1);saveBooks()});
+    row.append(name,remove);list.append(row);
+  });
+}
+function saveBooks(){localStorage.setItem(KEY,JSON.stringify(books));renderBooks()}
+document.getElementById('bookForm').addEventListener('submit',event=>{
+  event.preventDefault();const input=document.getElementById('bookTitle');
+  const title=input.value.trim();if(!title)return;
+  books.push(title);saveBooks();input.value='';
+});
+renderBooks();
+</script>
+</body>
+</html>
